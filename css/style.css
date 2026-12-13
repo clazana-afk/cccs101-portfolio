@@ -1,0 +1,145 @@
+/* ===== Design tokens (change colors here and the whole site changes) ===== */
+:root {
+  --primary: #3f7a24;   /* grass green: the only place the primary color is written */
+  --night: #2b2b2b;
+  --ink: #1d1d1d;
+  --stone: #c6c6c6;
+  --slot: #e4e4e4;
+  --gold: #f5c542;
+  --link: #0b3d91;
+  --border: 4px;
+  --radius: 0;
+  --space: 16px;
+}
+
+/* ===== Base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Verdana, Geneva, sans-serif;
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: #4a3320;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%238b5a2b'/%3E%3Crect x='2' y='3' width='2' height='2' fill='%236f4522'/%3E%3Crect x='9' y='1' width='3' height='2' fill='%23a06a3a'/%3E%3Crect x='12' y='8' width='2' height='2' fill='%236f4522'/%3E%3Crect x='5' y='11' width='3' height='2' fill='%23a06a3a'/%3E%3C/svg%3E");
+  background-size: auto, 64px 64px;
+  image-rendering: pixelated;
+}
+h1, h2, h3 { font-family: "Courier New", Courier, monospace; line-height: 1.3; }
+h1 { font-size: 1.8rem; margin: 0 0 var(--space); }
+h2 { font-size: 1.4rem; margin: 0 0 var(--space); }
+h3 { font-size: 1.1rem; margin: 0 0 8px; }
+a { color: var(--link); }
+img { max-width: 100%; height: auto; }   /* Demo helper: makes images responsive */
+
+/* ===== Skip link and focus ===== */
+.skip-link {
+  position: absolute; left: var(--space); top: -100px; z-index: 10;
+  padding: 8px 16px; background: var(--gold); color: var(--ink);
+  font-weight: 700; border: var(--border) solid var(--ink);
+}
+.skip-link:focus { top: var(--space); }
+a:focus-visible, button:focus-visible, .table-wrap:focus-visible,
+input:focus-visible, textarea:focus-visible {
+  outline: 4px solid var(--link); outline-offset: 3px; box-shadow: 0 0 0 2px #fff;
+}
+
+/* ===== Header and navigation ===== */
+header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--space); padding: 12px var(--space);
+  background: var(--primary); border-bottom: var(--border) solid var(--ink);
+}
+.logo { color: #fff; font: 700 1.3rem "Courier New", Courier, monospace; text-decoration: none; text-shadow: 2px 2px 0 var(--ink); }
+nav ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+nav a {
+  display: block; padding: 8px 14px; background: var(--night); color: #fff; text-decoration: none;
+  border: var(--border) solid var(--ink); border-radius: var(--radius); transition: transform 0.15s;
+}
+nav a:hover { background: #444; transform: translateY(-2px); }
+nav a.active { background: var(--gold); color: var(--ink); }
+
+/* ===== Layout and panels ===== */
+main { max-width: 960px; margin: 32px auto; padding: 0 var(--space); }
+.panel {
+  margin-bottom: 28px; padding: 24px; background: var(--stone); color: var(--ink);
+  border: var(--border) solid var(--ink); border-radius: var(--radius);
+  box-shadow: inset 4px 4px 0 #fff, inset -4px -4px 0 #6b6b6b;
+  aside a {
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+}
+.layout { display: grid; grid-template-columns: 2fr 1fr; gap: var(--space); }
+.layout > * { min-width: 0; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--space); }
+
+/* ===== Cards, artifacts, reflections ===== */
+.card {
+  min-width: 0; padding: var(--space); background: var(--slot);
+  border: var(--border) solid var(--ink); border-top: 12px solid var(--primary);
+  border-radius: var(--radius); transition: transform 0.15s;
+}
+.card:hover { transform: translateY(-3px); }
+.card-link {
+  display: inline-block;
+  padding: 8px 16px;
+  background: var(--night);
+  color: #fff;
+  text-decoration: none;
+  border: var(--border) solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: inset 3px 3px 0 #555, inset -3px -3px 0 #000;
+  transition: transform 0.15s;
+}
+.card-link:hover {
+  background: #444;
+  transform: translateY(-2px);
+}
+.artifact-meta { font-size: 0.9rem; font-style: italic; color: #333; }
+figure { margin: 12px 0; }
+figure img { display: block; width: 100%; height: auto; border: var(--border) solid var(--ink); background: #fff; }
+figcaption { margin-top: 6px; font-size: 0.9rem; }
+pre {
+  margin: 12px 0; padding: 12px; overflow-x: auto;
+  background: var(--night); color: #f1f1f1; border: var(--border) solid var(--ink);
+}
+code { font-family: "Courier New", Courier, monospace; }
+.reflection {
+  padding: var(--space); background: var(--slot);
+  border: var(--border) solid var(--ink); border-left: 12px solid var(--primary);
+}
+
+/* ===== Table ===== */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+caption { padding: 8px 0; font-weight: 700; text-align: left; }
+th, td { padding: 8px; text-align: left; border: 2px solid var(--ink); }
+thead th { background: var(--night); color: #fff; }
+tbody th { background: #d6d6d6; }
+
+/* ===== Footer ===== */
+footer { padding: 24px var(--space); text-align: center; background: var(--night); color: #fff; border-top: var(--border) solid var(--ink); }
+footer p { margin: 0; }
+
+/* ===== E8: YOUR OWN STYLES (write these yourself) =====
+   1. .profile: a Flexbox layout with the photo beside the text on desktop
+   2. Form fields: padding, border, font: inherit, and a visible :focus style
+   3. Inside the phone media query below: stack the profile and form in one column
+*/
+
+/* ===== Phone layout ===== */
+@media (max-width: 700px) {
+  header { flex-direction: column; align-items: flex-start; }
+  nav a { padding: 8px 10px; }
+  .layout { grid-template-columns: 1fr; }
+  .panel { padding: var(--space); }
+  h1 { font-size: 1.5rem; }
+}
+
+/* ===== Reduced motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  nav a, .card, .card-link { transition: none; }
+  nav a:hover, .card:hover, .card-link:hover { transform: none; }
+  html { scroll-behavior: auto; }
+}

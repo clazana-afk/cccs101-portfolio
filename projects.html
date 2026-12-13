@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="[REPLACE: one sentence describing this page]">
+  <title>Projects | Clive Judrick Azana's E-Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <a class="logo" href="index.html">Clive Judrick Azana</a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
+        <li><a href="domains.html">Domains</a></li>
+        <li><a href="reflections.html">Reflections</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content">
+    <section class="panel hero">
+      <h1>My Projects</h1>
+      <p>Tasks' and projects I made as a BSCS student and beginner coder</p>
+    </section>
+    <section class="panel" id="computational-thinking">
+      <h2>Computational Thinking</h2>
+      <div class="card-grid">
+      <article class="card">
+        <h3>Latin Honor's calcu fowchart</h3>
+        <p class="artifact-meta">Lab exercise | Flowchart | Skills: Problem-solving, Logical reasoning </p>
+        <figure>
+          <img src="assets/images/latin-honor.jpg " alt="[REPLACE: describe what the image shows and its logic]" width="800" height="450">
+          <figcaption>flowchart that has nested decision symbols</figcaption>
+        </figure>
+        <p><strong>What I did:</strong>I made a flowchart for the process of finding Latin honor ranges</p>
+        <p><strong>What I learned:</strong> I realized that you need to have all elements put down when starting a project for a swift execution</p>
+      </article>
+      <article class="card">
+        <h3>Habit tracker</h3>
+        
+        <pre><code>START
+  habits = {ID: {name, category, target, streak, last_done, times_done}}
+
+get_status(habit, today):
+    IF never done THEN RETURN (not done, 0)
+    gap = days since last_done
+    IF gap = 0 THEN RETURN (done, streak)
+    IF gap = 1 THEN RETURN (not done, streak)
+    RETURN (not done, 0)                // missed a day
+
+check_in(habit, today):
+    (done, streak) = get_status(habit, today)
+    IF done THEN RETURN "already checked in"
+    streak = streak + 1; last_done = today; times_done = times_done + 1
+
+add:     ask ID (must be new), name, category, target (1-480); save
+list:    FOR EACH habit: show #, ID, name, category, target, streak, DONE/PENDING
+search:  ask text; show habits whose name or category contains it
+update:  ask ID; choose 1) check_in  2) change target; save
+delete:  ask ID; IF user confirms THEN remove it; save
+report:  show total, done today (%), total minutes, average target,
+         longest streak, categories, habits per category, pending IDs
+
+MAIN:
+    load habits
+    TRY
+        LOOP
+            show menu (1 add, 2 list, 3 search, 4 update, 5 delete, 6 report, 0 exit)
+            IF choice = 0 THEN STOP
+            IF choice is valid THEN run that feature
+            ELSE PRINT "Invalid choice"
+    ALWAYS save habits before leaving    // even after Ctrl+C
+  IF [condition] &gt;= [value] THEN
+    [REPLACE: action]
+  END IF
+END</code></pre>
+        <p><strong>What I did:</strong> I created a flowchart to visualize the process of managing habits and tracking their completion.</p>
+        <p><strong>What I learned:</strong> I learned the importance of breaking down complex problems into smaller, manageable tasks.</p>
+      </article>
+      </div>
+    </section>
+    <section class="panel" id="systems-cli">
+      
+      <div class="card-grid">
+      <article class="card">
+        <h3>Water bill range flowchart</h3>
+        <p class="artifact-meta">Lab Exercise | Flowchart | Skills: Input, computation, output</p>
+        <figure>
+          <img src="assets/images/water-bill.jpg" alt="[REPLACE: describe what the image shows and its logic]" width="800" height="450">
+          
+        </figure>
+        <p><strong>What I did:</strong> I created a flowchart to visualize the process of calculating water bill ranges based on different usage tiers.</p>
+        <p><strong>What I learned:</strong> I learned the importance of clearly defining conditions and actions in a flowchart to ensure accurate representation of the problem-solving process.</p>
+      </article>
+     
+      </div>
+    </section>
+    <section class="panel" id="networking-security">
+      
+      <div class="card-grid">
+      <article class="card">
+        <h3> Water level monitoring</h3>
+        <p class="artifact-meta">Lab Exercise | Flowchart | Skills: sequence, selection</p>
+        <figure>
+          <img src="assets/images/water-level.jpg" alt="[REPLACE: describe what the image shows and its logic]" width="800" height="450">
+         
+        </figure>
+        <p><strong>What I did:</strong> I created a flowchart to visualize the process of monitoring water levels and triggering alerts when thresholds are exceeded.</p>
+        <p><strong>What I learned:</strong> I learned the importance of considering edge cases and error handling in a flowchart to ensure robust operation in real-world scenarios.</p>
+      </article>
+      
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2026 Clive Judrick Azana | CCCS 101 | BSCS 1B</p>
+  </footer>
+</body>
+</html>
