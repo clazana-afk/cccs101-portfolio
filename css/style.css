@@ -122,11 +122,22 @@ tbody th { background: #d6d6d6; }
 footer { padding: 24px var(--space); text-align: center; background: var(--night); color: #fff; border-top: var(--border) solid var(--ink); }
 footer p { margin: 0; }
 
-/* ===== E8: YOUR OWN STYLES (write these yourself) =====
-   1. .profile: a Flexbox layout with the photo beside the text on desktop
-   2. Form fields: padding, border, font: inherit, and a visible :focus style
-   3. Inside the phone media query below: stack the profile and form in one column
-*/
+/* ===== E8: YOUR OWN STYLES (write these yourself) ===== */
+   /* ---------- 6. ABOUT AND CONTACT PAGES (E8) ---------- */
+/* Flexbox profile: photo beside the text on desktop */
+.profile {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+.profile img {
+  flex-shrink: 0;
+  width: 200px;
+  height: 200px;
+  object-fit: cover;             /* any photo shape fills the circle */
+  border-radius: 50%;
+  border: 3px solid var(--primary);
+}
 
 /* ===== Phone layout ===== */
 @media (max-width: 700px) {
