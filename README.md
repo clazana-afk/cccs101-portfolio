@@ -1,9 +1,9 @@
 # CCCS 101 E-Portfolio
 
-**Student:** [REPLACE]
-**Section:** [REPLACE]
-**GitHub repository:** https://github.com/your-username/cccs101-portfolio
-**Live site:** https://your-username.github.io/cccs101-portfolio/
+**Student:** Clive Judrick A. Azana
+**Section:** BSCS 1B
+**GitHub repository:** https://github.com/clazana-afk/cccs101-portfolio
+**Live site:** https://clazana-afk.github.io/cccs101-portfolio/
 
 ## Pages
 - index.html: Home page with featured learning areas
